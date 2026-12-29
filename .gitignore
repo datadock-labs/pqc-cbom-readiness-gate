@@ -1,0 +1,7 @@
+node_modules/
+*.sarif
+*.csv
+*.cdx.json
+coverage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,81 @@
+name: "Post-Quantum Cryptography (PQC) & CycloneDX CBOM Gate"
+description: "Offline CNSA 2.0 (2027) & NIST FIPS 203/204/205 PQC readiness & CycloneDX 1.6 CBOM gate. Zero deps, zero egress, SARIF."
+author: "DataDock Labs"
+
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  path:
+    description: "Directory to scan relative to workspace root (or absolute path)."
+    required: false
+    default: "."
+  target-profile:
+    description: "Compliance profile: 'cnsa-2.0' (default) or 'nist-pqc'."
+    required: false
+    default: "cnsa-2.0"
+  fail-on:
+    description: "Failure threshold: 'error', 'warning', or 'none'."
+    required: false
+    default: "error"
+  strict:
+    description: "Fail on warnings as well as errors ('true' or 'false')."
+    required: false
+    default: "false"
+  min-grade:
+    description: "Optional minimum PQC readiness grade to pass: 'A', 'B', 'C', 'D', or '' (disabled)."
+    required: false
+    default: ""
+  config:
+    description: "Optional path to a .datadock-policy.json configuration file."
+    required: false
+    default: ""
+  disable-rules:
+    description: "Comma-separated list of rule IDs to disable (e.g. 'PQC-012,PQC-014')."
+    required: false
+    default: ""
+  cbom-file:
+    description: "Optional output path for CycloneDX 1.6 CBOM JSON artifact (e.g. 'cbom.cdx.json')."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output path for SARIF 2.1.0 report (e.g. 'results.sarif')."
+    required: false
+    default: ""
+  csv-file:
+    description: "Optional output path for RFC 4180 CSV findings report."
+    required: false
+    default: ""
+  json-file:
+    description: "Optional output path for deterministic SHA-256 JSON report envelope."
+    required: false
+    default: ""
+  write-summary:
+    description: "Write a Markdown summary table and SHA-256 digest to GITHUB_STEP_SUMMARY ('true' or 'false')."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Gate result status: 'pass' or 'fail'."
+  pqc-grade:
+    description: "Deterministic PQC readiness grade ('A', 'B', 'C', 'D', or 'F')."
+  pqc-score:
+    description: "Deterministic PQC readiness score (0-100)."
+  crypto-assets:
+    description: "Total count of cryptographic assets catalogued in the CycloneDX 1.6 CBOM."
+  errors:
+    description: "Total count of error-level findings."
+  warnings:
+    description: "Total count of warning-level findings."
+  total:
+    description: "Total count of findings across all severities."
+  cbom-file:
+    description: "Path to the generated CycloneDX 1.6 CBOM JSON file, if written."
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report file, if written."
+
+runs:
+  using: "node24"
+  main: "bin/action-entry.mjs"
